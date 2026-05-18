@@ -3,14 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sachin Ambekar | IICP – Industry Integrated Career Platform</title>
+    <title>IICP – Transform Your Institute into a Placement Powerhouse</title>
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
+        :root {
+            --deep-blue: #0a1929;
+            --blue: #0f2b4a;
+            --gold: #e8b12c;
+            --gold-light: #f5d77b;
+            --white: #ffffff;
+            --gray-light: #f3f6f9;
+            --gray: #7c8b9a;
+            --text: #1e293b;
+            --text-light: #5a6b7c;
+            --card-shadow: 0 25px 50px -12px rgba(0,0,0,0.08);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -18,748 +30,851 @@
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.7;
-            color: #2c3e50;
-            background: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
             scroll-behavior: smooth;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
         .container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 0 20px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
         }
 
-        /* Header / Navigation */
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            color: var(--deep-blue);
+        }
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            text-align: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all var(--transition);
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--deep-blue);
+            box-shadow: 0 10px 25px rgba(232,177,44,0.3);
+        }
+        .btn-primary:hover {
+            background: #d19c1a;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(232,177,44,0.4);
+        }
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.5);
+            color: white;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Header */
         header {
-            background: #0b1f3b;
-            color: #fff;
-            padding: 15px 0;
-            position: sticky;
+            position: fixed;
             top: 0;
+            width: 100%;
+            background: rgba(10, 25, 41, 0.85);
+            backdrop-filter: blur(12px);
             z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all var(--transition);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
         }
-
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1200px;
-            margin: auto;
-            padding: 0 20px;
+            height: 75px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
         }
-
         .logo {
-            font-weight: 700;
-            font-size: 1.8rem;
-            letter-spacing: 1px;
+            font-weight: 800;
+            font-size: 1.7rem;
+            color: white;
+            letter-spacing: -0.5px;
         }
         .logo span {
-            color: #f4b41a;
+            color: var(--gold);
         }
-
         .nav-links {
             display: flex;
-            gap: 25px;
+            gap: 32px;
             list-style: none;
         }
         .nav-links a {
-            color: #ddd;
+            color: #ccd6e0;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: color var(--transition);
             font-size: 0.95rem;
         }
         .nav-links a:hover {
-            color: #f4b41a;
+            color: var(--gold);
         }
-
-        .menu-toggle {
+        .mobile-toggle {
             display: none;
-            font-size: 1.8rem;
+            color: white;
+            font-size: 1.6rem;
             cursor: pointer;
-            color: #fff;
         }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
-            background: linear-gradient(135deg, #0b1f3b 0%, #1e3a5f 100%);
+            padding: 150px 0 100px;
+            background: radial-gradient(circle at 30% 30%, #173a5c, var(--deep-blue));
             color: white;
-            padding: 80px 0 70px;
-            text-align: center;
             position: relative;
             overflow: hidden;
         }
         .hero::before {
             content: '';
             position: absolute;
-            top: -50px;
-            left: -50px;
-            width: 300px;
-            height: 300px;
-            background: rgba(244,180,26,0.08);
-            border-radius: 50%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(232,177,44,0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
         }
         .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 60px;
             position: relative;
             z-index: 2;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 40px;
-            max-width: 1000px;
-            margin: auto;
         }
-        .hero-img img {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid #f4b41a;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        .hero-text {
+            flex: 1 1 500px;
         }
-        .hero-text h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-            line-height: 1.2;
-        }
-        .hero-text h1 span {
-            color: #f4b41a;
-        }
-        .hero-text .subtitle {
-            font-size: 1.2rem;
-            font-weight: 300;
-            color: #cfd8e3;
-            margin-bottom: 10px;
-        }
-        .hero-text .tagline {
-            background: rgba(255,255,255,0.1);
-            display: inline-block;
-            padding: 8px 20px;
+        .hero-text .badge {
+            background: rgba(255,255,255,0.12);
+            padding: 6px 18px;
             border-radius: 30px;
+            display: inline-block;
             font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 1px;
-            color: #f4b41a;
-        }
-
-        /* Section Titles */
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-        .section-title h2 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #0b1f3b;
-            margin-bottom: 10px;
-        }
-        .section-title p {
-            color: #5a6c7d;
-            max-width: 600px;
-            margin: auto;
-            font-size: 1.05rem;
-        }
-        .divider {
-            width: 80px;
-            height: 4px;
-            background: #f4b41a;
-            margin: 12px auto 0;
-            border-radius: 4px;
-        }
-
-        /* About Section */
-        .about {
-            padding: 80px 0;
-            background: #fff;
-        }
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-        .about-text h3 {
-            font-size: 1.8rem;
-            color: #0b1f3b;
-            margin-bottom: 20px;
-        }
-        .about-text p {
-            margin-bottom: 15px;
-            color: #445566;
-        }
-        .experience-block {
-            background: #f1f5f9;
-            padding: 20px;
-            border-left: 5px solid #f4b41a;
-            margin-bottom: 15px;
-            border-radius: 0 8px 8px 0;
-        }
-        .experience-block strong {
-            color: #0b1f3b;
-        }
-
-        /* Services Section */
-        .services {
-            padding: 80px 0;
-            background: #f8fafc;
-        }
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-        }
-        .service-card {
-            background: #fff;
-            border-radius: 16px;
-            padding: 30px 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 1px solid #eef2f6;
-            display: flex;
-            flex-direction: column;
-        }
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 35px rgba(0,0,0,0.08);
-        }
-        .service-icon {
-            font-size: 2.2rem;
-            color: #f4b41a;
-            margin-bottom: 15px;
-        }
-        .service-card h3 {
-            font-size: 1.4rem;
-            color: #0b1f3b;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-        .service-card ul {
-            list-style: none;
-            margin-top: auto;
-        }
-        .service-card ul li {
-            padding: 8px 0;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 0.95rem;
-            color: #334455;
-            display: flex;
-            align-items: flex-start;
-        }
-        .service-card ul li i {
-            color: #27ae60;
-            margin-right: 10px;
-            margin-top: 5px;
-            font-size: 0.85rem;
-        }
-
-        /* Profile / Credentials */
-        .credentials {
-            background: #0b1f3b;
-            color: white;
-            padding: 50px 0;
-            text-align: center;
-        }
-        .credentials p {
-            font-size: 1.2rem;
-            font-weight: 300;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 80px 0;
-            background: #fff;
-        }
-        .contact-flex {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            align-items: center;
-        }
-        .contact-info {
-            flex: 1;
-        }
-        .contact-info h3 {
-            font-size: 2rem;
-            color: #0b1f3b;
-            margin-bottom: 20px;
-        }
-        .contact-info p {
-            margin-bottom: 25px;
-            color: #5a6c7d;
-        }
-        .contact-detail {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-            font-size: 1.05rem;
-        }
-        .contact-detail i {
-            font-size: 1.3rem;
-            color: #f4b41a;
-        }
-        .contact-form {
-            flex: 1;
-            background: #f8fafc;
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        input, textarea {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border 0.3s;
-        }
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #f4b41a;
-            box-shadow: 0 0 0 3px rgba(244,180,26,0.1);
-        }
-        button {
-            background: #0b1f3b;
-            color: white;
-            padding: 14px 30px;
-            border: none;
-            border-radius: 40px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            color: var(--gold-light);
             letter-spacing: 0.5px;
         }
-        button:hover {
-            background: #1e3a5f;
-            transform: scale(1.02);
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: white;
+            line-height: 1.15;
         }
-
-        /* Footer */
-        footer {
-            background: #0b1f3b;
-            color: #ccc;
-            padding: 25px 0;
+        .hero-text h1 span {
+            color: var(--gold);
+            position: relative;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #b0c4de;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+        .hero-visual {
+            flex: 1 1 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+        }
+        .stat-item {
             text-align: center;
-            font-size: 0.9rem;
+            padding: 16px;
         }
-        footer span {
-            color: #f4b41a;
-            font-weight: 600;
+        .stat-item i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .stat-item h3 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 4px;
+        }
+        .stat-item p {
+            font-size: 0.85rem;
+            color: #a0b8cc;
+            margin: 0;
         }
 
-        /* Back to Top Button */
-        #backToTop {
+        /* Section Spacing */
+        section {
+            padding: 100px 0;
+        }
+
+        /* Why IICP (Benefits) */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .benefit-card {
+            background: var(--white);
+            padding: 32px 24px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: transform var(--transition);
+            border: 1px solid #edf2f7;
+            text-align: center;
+        }
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #fff6e5, #fff0d4);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--gold);
+        }
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--deep-blue);
+        }
+        .benefit-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Services */
+        .services-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 32px 32px 100px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #edf2f7;
+            position: relative;
+            transition: all var(--transition);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .service-card:hover {
+            box-shadow: 0 30px 45px rgba(0,0,0,0.1);
+            border-color: var(--gold-light);
+        }
+        .service-number {
+            position: absolute;
+            left: 28px;
+            top: 28px;
+            width: 48px;
+            height: 48px;
+            background: var(--deep-blue);
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 1.3rem;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .service-content {
+            flex: 1 1 300px;
+        }
+        .service-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+            color: var(--deep-blue);
+        }
+        .service-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+        .service-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+        .service-list li i {
+            color: #22c55e;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+        .service-icon-main {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* Founder */
+        .founder-section {
+            background: var(--gray-light);
+            border-radius: 32px;
+            padding: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+        .founder-img img {
+            width: 260px;
+            height: 260px;
+            border-radius: 30px;
+            object-fit: cover;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+            border: 3px solid var(--gold);
+        }
+        .founder-text {
+            flex: 1;
+        }
+        .founder-text h3 {
+            font-size: 2rem;
+            color: var(--deep-blue);
+            margin-bottom: 8px;
+        }
+        .founder-text .designation {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .founder-text p {
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+        .credential-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .badge {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* How it works */
+        .steps {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .step {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            flex: 1 1 220px;
+            position: relative;
+        }
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background: var(--deep-blue);
+            color: var(--gold);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin: 0 auto 16px;
+        }
+        .step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .step p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #0a1929, #132f4c);
+            color: white;
+            text-align: center;
+            border-radius: 32px;
+            padding: 80px 32px;
+            margin: 0 32px 100px;
+            position: relative;
+        }
+        .cta-section h2 {
+            color: white;
+        }
+        .cta-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            max-width: 750px;
+            margin: 32px auto 0;
+            justify-content: center;
+        }
+        .cta-form input, .cta-form textarea {
+            padding: 14px 20px;
+            border-radius: 40px;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 1rem;
+            flex: 1 1 200px;
+        }
+        .cta-form textarea {
+            border-radius: 20px;
+            flex-basis: 100%;
+        }
+
+        /* Floating buttons */
+        .floating-widget {
             position: fixed;
             bottom: 30px;
             right: 30px;
-            background: #f4b41a;
-            color: #0b1f3b;
-            width: 45px;
-            height: 45px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+        .float-btn {
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3rem;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            transition: transform var(--transition);
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+        .whatsapp-float {
+            background: #25D366;
+        }
+        .call-float {
+            background: #0a1929;
+        }
+        #backToTop {
+            background: var(--gold);
+            color: #0a1929;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s, visibility 0.3s;
-            z-index: 999;
+            transition: all var(--transition);
         }
         #backToTop.show {
             opacity: 1;
             visibility: visible;
         }
 
-        /* Floating Action Buttons */
-        .floating-widget {
-            position: fixed;
-            bottom: 90px;  /* above the back-to-top button */
-            right: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            z-index: 1000;
-        }
-        .floating-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.4rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-            transition: transform 0.2s ease, box-shadow 0.2s;
-            cursor: pointer;
-        }
-        .floating-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
-        }
-        .whatsapp-btn {
-            background: #25D366;
-        }
-        .call-btn {
-            background: #0b1f3b;
+        footer {
+            background: var(--deep-blue);
+            color: #a0b8cc;
+            padding: 32px 0;
+            text-align: center;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .hero-text h1 { font-size: 2.3rem; }
+            .hero-content { flex-direction: column; }
+            .service-card { padding-left: 30px; }
+            .service-number { position: static; margin-bottom: 12px; }
+            .service-icon-main { display: none; }
+            .founder-section { padding: 30px; }
+            .mobile-toggle { display: block; }
             .nav-links {
                 display: none;
-                flex-direction: column;
                 position: absolute;
-                top: 70px;
+                top: 75px;
                 left: 0;
-                background: #0b1f3b;
                 width: 100%;
-                padding: 20px;
-                gap: 15px;
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .menu-toggle {
-                display: block;
-            }
-            .hero-content {
+                background: rgba(10,25,41,0.95);
                 flex-direction: column;
-                text-align: center;
+                padding: 24px;
+                gap: 16px;
             }
-            .hero-text h1 {
-                font-size: 2.2rem;
-            }
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            .contact-flex {
-                flex-direction: column;
-            }
-            .floating-widget {
-                bottom: 80px;
-                right: 20px;
-            }
-            #backToTop {
-                bottom: 20px;
-                right: 20px;
-            }
+            .nav-links.active { display: flex; }
         }
     </style>
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo">IICP – Industry Integrated Career Platform<span>.</span></div>
-            <div class="menu-toggle" id="mobile-menu">
-                <i class="fas fa-bars"></i>
-            </div>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
+            <div class="logo">IICP<span>.</span></div>
+            <div class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#benefits">Why IICP</a></li>
                 <li><a href="#services">Services</a></li>
+                <li><a href="#founder">Founder</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <!-- Hero -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-img">
-                <img src="https://sachinambekar.netlify.app/assets/images/untitled-design-18-940x788.webp" alt="Dr. Sachin Ambekar">
-            </div>
+    <section class="hero">
+        <div class="container hero-content">
             <div class="hero-text">
-                <h1>Dr. <span>Sachin Ambekar</span></h1>
-                <p class="subtitle">PhD, MBA (Marketing & HRM) | 20+ Years Experience</p>
-                <p class="tagline"><i class="fas fa-rocket"></i> Founder & Lead Mentor – IICP</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-grid">
-                <div>
-                    <img src="https://sachinambekar.netlify.app/assets/images/untitled-design-18-940x788.webp" alt="Sachin Ambekar" style="width:100%; border-radius:20px; box-shadow:0 15px 30px rgba(0,0,0,0.1);">
+                <div class="badge"><i class="fas fa-graduation-cap"></i> Trusted by Leading Computer Institutes</div>
+                <h1>Transform Your Institute into a <span>Placement Powerhouse</span></h1>
+                <p>Give your students the ultimate career launchpad without hiring extra staff. IICP’s complete placement enablement ecosystem works behind the scenes, branded as your own.</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> Get Started</a>
+                    <a href="#services" class="btn btn-outline"><i class="fas fa-chevron-down"></i> Explore Services</a>
                 </div>
-                <div class="about-text">
-                    <h3>Industry‑Integrated Career Expert</h3>
-                    <p>I hold an MBA in Marketing, an MBA in HRM, and a PhD in Management. My journey spans senior corporate roles, academic leadership, and successful entrepreneurship. Today I dedicate myself to bridging the gap between education and employability through <strong>IICP – Industry Integrated Career Platform</strong>.</p>
-                    <div class="experience-block">
-                        <strong><i class="fas fa-building"></i> Corporate HR & Operations (2003‑2011)</strong><br>
-                        Senior management roles in Manufacturing, Service & IT. Expertise in strategic HR, process optimization, and talent development.
-                    </div>
-                    <div class="experience-block">
-                        <strong><i class="fas fa-graduation-cap"></i> Professor & Head Corporate Relations (2011‑2017)</strong><br>
-                        Led industry-academia partnerships, placement cells, and student employability programs at a premier business school.
-                    </div>
-                    <div class="experience-block">
-                        <strong><i class="fas fa-chart-line"></i> Entrepreneur & Business Consultant (2017‑Present)</strong><br>
-                        Founded digital marketing and consulting ventures, serving IT, Food & Service industries. Creator of IICP placement ecosystem.
-                    </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="stat-item"><i class="fas fa-chalkboard-teacher"></i><h3>100%</h3><p>White-Labelled</p></div>
+                    <div class="stat-item"><i class="fas fa-clock"></i><h3>24/7</h3><p>Student Portal</p></div>
+                    <div class="stat-item"><i class="fas fa-certificate"></i><h3>Verified</h3><p>Certificates</p></div>
+                    <div class="stat-item"><i class="fas fa-bell"></i><h3>Daily</h3><p>Placement Alerts</p></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Services -->
-    <section id="services" class="services">
+    <!-- Why IICP (Benefits) -->
+    <section id="benefits">
         <div class="container">
-            <div class="section-title">
-                <h2>Complete Placement Enablement Package</h2>
-                <p>Everything your institute needs to transform students into job‑ready professionals – fully white‑labelled and managed for you.</p>
-                <div class="divider"></div>
+            <h2 style="text-align:center;">Why Leading Institutes Choose IICP</h2>
+            <p class="section-subtitle">We don't just send job alerts. We build a full placement readiness infrastructure that runs on autopilot, completely under your brand.</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>100% White-Labelled</h3>
+                    <p>Every touchpoint—portal, newsletter, certificates—carries your institute’s logo and name. Your students see only your brand.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Mentored by PhD Industry Expert</h3>
+                    <p>Dr. Sachin Ambekar personally oversees the program, bringing 20+ years of corporate & academic leadership.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Zero Effort from Your Staff</h3>
+                    <p>We handle everything—lectures, alerts, doubt resolution, newsletter creation. You just share the ready-made assets.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Proven Engagement & Retention</h3>
+                    <p>Students actively use the portal and attend sessions, increasing satisfaction and reducing dropouts.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Real Industry Projects</h3>
+                    <p>Students work on live internal projects under Equimedia Solutions, earning verifiable certificates with QR validation.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-newspaper"></i></div>
+                    <h3>Weekly Branded Newsletter</h3>
+                    <p>A professional PDF packed with tech news, tips, and alerts, ready for you to forward to parents and students.</p>
+                </div>
             </div>
-            <div class="service-grid">
+        </div>
+    </section>
+
+    <!-- Comprehensive Services -->
+    <section id="services" style="background: #f9fafc;">
+        <div class="container">
+            <h2 style="text-align:center;">Everything Included in Your Placement Enablement Suite</h2>
+            <p class="section-subtitle">Seven integrated modules that turn your institute into a career-launching machine.</p>
+            <div class="services-container">
                 <!-- Service 1 -->
                 <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <h3>1. Live Training & Mentorship</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Weekly 60‑minute live online placement readiness session for all students</li>
-                        <li><i class="fas fa-check-circle"></i> Interactive doubt‑clearing and Q&A after every session</li>
-                        <li><i class="fas fa-check-circle"></i> Scheduled mock interview workshops (one‑on‑one and panel)</li>
-                        <li><i class="fas fa-check-circle"></i> Group discussion drills on current affairs and industry topics</li>
-                        <li><i class="fas fa-check-circle"></i> Dedicated career guidance and one‑to‑one mentorship access</li>
-                        <li><i class="fas fa-check-circle"></i> Soft‑skills grooming: body language, email etiquette, phone manners</li>
-                    </ul>
+                    <div class="service-number">1</div>
+                    <div class="service-content">
+                        <h3>Live Training & Mentorship</h3>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check-circle"></i> Weekly 60‑minute live placement sessions</li>
+                            <li><i class="fas fa-check-circle"></i> Interactive Q&A and doubt clearing</li>
+                            <li><i class="fas fa-check-circle"></i> Mock interview workshops (1‑on‑1 & panel)</li>
+                            <li><i class="fas fa-check-circle"></i> Group discussion drills on current affairs</li>
+                            <li><i class="fas fa-check-circle"></i> Soft‑skills grooming & career mentoring</li>
+                        </ul>
+                    </div>
+                    <div class="service-icon-main"><i class="fas fa-chalkboard-teacher"></i></div>
                 </div>
                 <!-- Service 2 -->
                 <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-bell"></i></div>
-                    <h3>2. Placement Support & Alerts</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Daily/weekly verified placement alerts posted directly to your WhatsApp group</li>
-                        <li><i class="fas fa-check-circle"></i> Direct company application links – no middlemen, no referral fees</li>
-                        <li><i class="fas fa-check-circle"></i> Step‑by‑step guidance on how to apply and follow up professionally</li>
-                        <li><i class="fas fa-check-circle"></i> Personalised placement query resolution via WhatsApp, email, and phone</li>
-                        <li><i class="fas fa-check-circle"></i> Advance notice of walk‑in drives, off‑campus events, and fresher hiring waves</li>
-                        <li><i class="fas fa-check-circle"></i> Employer‑wise preparation tips shared before key interviews</li>
-                    </ul>
+                    <div class="service-number">2</div>
+                    <div class="service-content">
+                        <h3>Placement Support & Alerts</h3>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check-circle"></i> Daily verified job alerts on your WhatsApp group</li>
+                            <li><i class="fas fa-check-circle"></i> Direct company links, no referral fees</li>
+                            <li><i class="fas fa-check-circle"></i> Application & follow‑up guidance</li>
+                            <li><i class="fas fa-check-circle"></i> Walk‑in drive and off‑campus event updates</li>
+                            <li><i class="fas fa-check-circle"></i> Employer‑specific preparation tips</li>
+                        </ul>
+                    </div>
+                    <div class="service-icon-main"><i class="fas fa-bell"></i></div>
                 </div>
                 <!-- Service 3 -->
                 <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3>3. Student Preparation Portal (Tech Tools Suite)</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> CV & Resume Builder – pre‑designed professional templates, DOC export</li>
-                        <li><i class="fas fa-check-circle"></i> Aptitude Test App – topic‑wise and full‑length mock tests with instant scores</li>
-                        <li><i class="fas fa-check-circle"></i> Self‑Introduction Maker – script generator</li>
-                        <li><i class="fas fa-check-circle"></i> Online Case Study & Technical Problem Solver – curated scenarios with solutions</li>
-                        <li><i class="fas fa-check-circle"></i> Soft‑Skills & Interview Question Bank – 500+ HR and technical questions with model answers</li>
-                        <li><i class="fas fa-check-circle"></i> Personal Dashboard – student login</li>
-                    </ul>
+                    <div class="service-number">3</div>
+                    <div class="service-content">
+                        <h3>Student Preparation Portal (Tech Tools)</h3>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check-circle"></i> AI‑ready CV/Resume Builder with DOC export</li>
+                            <li><i class="fas fa-check-circle"></i> Aptitude test app (topic & full‑length)</li>
+                            <li><i class="fas fa-check-circle"></i> Self‑introduction script generator</li>
+                            <li><i class="fas fa-check-circle"></i> Online case study & technical problem solver</li>
+                            <li><i class="fas fa-check-circle"></i> 500+ HR & technical interview Q&A bank</li>
+                        </ul>
+                    </div>
+                    <div class="service-icon-main"><i class="fas fa-laptop-code"></i></div>
                 </div>
                 <!-- Service 4 -->
                 <div class="service-card">
-                    <div class="service-icon"><i class="fab fa-youtube"></i></div>
-                    <h3>4. Self‑Paced Video Skill Library (YouTube Classroom)</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Curated video playlists embedded directly inside your portal – no external logins</li>
-                        <li><i class="fas fa-check-circle"></i> Professional Digital Presence – step‑by‑step GitHub and LinkedIn account setup</li>
-                        <li><i class="fas fa-check-circle"></i> Technical Interview Prep – programming language Q&A, debugging walkthroughs</li>
-                        <li><i class="fas fa-check-circle"></i> Aptitude & Reasoning – shortcut tricks and solved example videos</li>
-                        <li><i class="fas fa-check-circle"></i> Resume & Cover Letter Mastery – format, keywords, and tailoring guides</li>
-                        <li><i class="fas fa-check-circle"></i> IT Core Concepts – SDLC, database basics, networking for freshers</li>
-                        <li><i class="fas fa-check-circle"></i> Available 24/7, mobile‑friendly; library updated regularly at no extra effort from institute</li>
-                    </ul>
+                    <div class="service-number">4</div>
+                    <div class="service-content">
+                        <h3>Self‑Paced Video Skill Library</h3>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check-circle"></i> Curated YouTube classroom embedded in portal</li>
+                            <li><i class="fas fa-check-circle"></i> GitHub, LinkedIn profile creation guides</li>
+                            <li><i class="fas fa-check-circle"></i> Technical interview prep & debugging</li>
+                            <li><i class="fas fa-check-circle"></i> Aptitude shortcuts & IT core concepts</li>
+                            <li><i class="fas fa-check-circle"></i> Resume & cover letter mastery series</li>
+                        </ul>
+                    </div>
+                    <div class="service-icon-main"><i class="fab fa-youtube"></i></div>
                 </div>
                 <!-- Service 5 -->
                 <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-project-diagram"></i></div>
-                    <h3>5. Live Projects & Certification (Equimedia Solutions)</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Real internal projects assigned from Equimedia Solutions’ own development pipeline</li>
-                        <li><i class="fas fa-check-circle"></i> Structured milestone‑based project cycle: requirements, development, review, final delivery</li>
-                        <li><i class="fas fa-check-circle"></i> Constructive feedback from an experienced industry mentor</li>
-                        <li><i class="fas fa-check-circle"></i> Verifiable Project Completion Certificate issued by a registered firm</li>
-                        <li><i class="fas fa-check-circle"></i> Online certificate verification page with QR code – eliminates fake certificates</li>
-                        <li><i class="fas fa-check-circle"></i> Option to participate in genuine external client micro‑projects for top performers</li>
-                        <li><i class="fas fa-check-circle"></i> Final project showcase featured in the weekly newsletter (opt‑in)</li>
-                    </ul>
+                    <div class="service-number">5</div>
+                    <div class="service-content">
+                        <h3>Live Projects & Certification</h3>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check-circle"></i> Real projects from Equimedia Solutions pipeline</li>
+                            <li><i class="fas fa-check-circle"></i> Structured milestone reviews & feedback</li>
+                            <li><i class="fas fa-check-circle"></i> Verifiable certificate with QR verification</li>
+                            <li><i class="fas fa-check-circle"></i> External client micro‑projects for top performers</li>
+                            <li><i class="fas fa-check-circle"></i> Project showcase in weekly newsletter</li>
+                        </ul>
+                    </div>
+                    <div class="service-icon-main"><i class="fas fa-project-diagram"></i></div>
                 </div>
                 <!-- Service 6 -->
                 <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-newspaper"></i></div>
-                    <h3>6. Institute‑Branded Weekly Career Newsletter</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Professionally designed PDF, fully white‑labelled with your logo and contact</li>
-                        <li><i class="fas fa-check-circle"></i> Sections: Top Tech Headlines, Skill of the Week, Placement Alerts, Interview Tip, Student Spotlight</li>
-                        <li><i class="fas fa-check-circle"></i> Delivered every week, ready for you to forward to students and parents</li>
-                        <li><i class="fas fa-check-circle"></i> Strengthens your institute’s identity as a proactive placement readiness hub</li>
-                        <li><i class="fas fa-check-circle"></i> Zero effort from your staff – we research, design, and deliver on schedule</li>
-                        <li><i class="fas fa-check-circle"></i> One issue can be co‑branded as a “Parent Edition” for admission marketing</li>
-                    </ul>
+                    <div class="service-number">6</div>
+                    <div class="service-content">
+                        <h3>Institute‑Branded Weekly Newsletter</h3>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check-circle"></i> Professional PDF with your logo & contact</li>
+                            <li><i class="fas fa-check-circle"></i> Tech headlines, skill of the week, job alerts</li>
+                            <li><i class="fas fa-check-circle"></i> Ready‑to‑forward every Friday</li>
+                            <li><i class="fas fa-check-circle"></i> Parent edition available for admissions marketing</li>
+                            <li><i class="fas fa-check-circle"></i> Zero effort from your team</li>
+                        </ul>
+                    </div>
+                    <div class="service-icon-main"><i class="fas fa-newspaper"></i></div>
                 </div>
                 <!-- Service 7 -->
                 <div class="service-card">
-                    <div class="service-icon"><i class="fas fa-tools"></i></div>
-                    <h3>7. Institute Admin & Management Tools</h3>
-                    <ul>
-                        <li><i class="fas fa-check-circle"></i> Dedicated Admin Panel – secure login with password‑protected ID generation for students</li>
-                        <li><i class="fas fa-check-circle"></i> Batch‑wise student enrollment</li>
-                        <li><i class="fas fa-check-circle"></i> Student Attendance Report</li>
-                        <li><i class="fas fa-check-circle"></i> Project/completion certificates issuance</li>
-                        <li><i class="fas fa-check-circle"></i> Monthly Placement Readiness Analytics Report</li>
-                        <li><i class="fas fa-check-circle"></i> Attendance tracking for live sessions and dashboard usage statistics</li>
-                        <li><i class="fas fa-check-circle"></i> All data exportable for your internal reviews and accreditation needs</li>
-                    </ul>
+                    <div class="service-number">7</div>
+                    <div class="service-content">
+                        <h3>Institute Admin & Analytics Tools</h3>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check-circle"></i> Admin panel with student ID management</li>
+                            <li><i class="fas fa-check-circle"></i> Batch enrollment & progress tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Automated certificate issuance</li>
+                            <li><i class="fas fa-check-circle"></i> Monthly placement readiness analytics report</li>
+                            <li><i class="fas fa-check-circle"></i> Attendance & engagement statistics</li>
+                        </ul>
+                    </div>
+                    <div class="service-icon-main"><i class="fas fa-tools"></i></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Credentials / Trust bar -->
-    <div class="credentials">
-        <div class="container">
-            <p><i class="fas fa-award"></i> Founded & Mentored by Dr. Sachin Ambekar | 20+ Years Industry & Academic Excellence | Powered by Equimedia Solutions</p>
-        </div>
-    </div>
-
-    <!-- Contact -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2>Let’s Transform Your Placement Cell</h2>
-                <p>Get a free consultation and discover how IICP can become your institute’s most powerful student magnet.</p>
-                <div class="divider"></div>
+    <!-- Founder -->
+    <section id="founder">
+        <div class="container founder-section">
+            <div class="founder-img">
+                <img src="https://sachinambekar.netlify.app/assets/images/untitled-design-18-940x788.webp" alt="Dr. Sachin Ambekar">
             </div>
-            <div class="contact-flex">
-                <div class="contact-info">
-                    <h3>Reach Out Directly</h3>
-                    <p>I personally respond to every query. Let’s discuss how we can tailor the placement enablement program for your students.</p>
-                    <div class="contact-detail">
-                        <i class="fas fa-envelope"></i>
-                        <span>sachinambekar@outlook.com</span>
-                    </div>
-                    <div class="contact-detail">
-                        <i class="fas fa-phone-alt"></i>
-                        <span>+91 9284157202</span>
-                    </div>
-                    <div class="contact-detail">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Pune, Maharashtra, India</span>
-                    </div>
+            <div class="founder-text">
+                <h3>Dr. Sachin Ambekar</h3>
+                <span class="designation">PhD, MBA (Marketing & HRM) | Founder & Lead Mentor, IICP</span>
+                <p>With over 20 years of combined experience in corporate HR leadership, academia, and entrepreneurship, Dr. Ambekar has dedicated his career to bridging the gap between education and employment. He has served as Professor & Head of Corporate Relations at a premier business school and held senior management roles in Manufacturing, IT, and Service industries.</p>
+                <p>Today, through IICP and Equimedia Solutions, he channels this expertise into building placement ecosystems that are practical, technology‑driven, and fully white‑labelled for institutes.</p>
+                <div class="credential-badges">
+                    <span class="badge"><i class="fas fa-building"></i> 8+ Years Corporate HR</span>
+                    <span class="badge"><i class="fas fa-university"></i> 6+ Years Professor & T&P Head</span>
+                    <span class="badge"><i class="fas fa-briefcase"></i> 7+ Years Entrepreneur</span>
+                    <span class="badge"><i class="fas fa-certificate"></i> PhD in Management</span>
                 </div>
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" id="formName" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="formEmail" placeholder="Your Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" id="formMobile" placeholder="Mobile Number">
-                        </div>
-                        <div class="form-group">
-                            <textarea id="formMessage" rows="4" placeholder="Your Message"></textarea>
-                        </div>
-                        <button type="submit"><i class="fas fa-paper-plane"></i> Send via WhatsApp</button>
-                    </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+        <div class="container">
+            <h2 style="text-align:center;">How IICP Integrates with Your Institute</h2>
+            <p class="section-subtitle">Three simple steps to activate your placement cell upgrade.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h4>Onboarding Call</h4>
+                    <p>We understand your courses, student volume, and goals. Then we tailor the portal branding and setup.</p>
                 </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h4>White‑Label Integration</h4>
+                    <p>Your branded student portal goes live. We add your logo, create admin accounts, and schedule the first session.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h4>Ongoing Delivery</h4>
+                    <p>Weekly lectures, daily alerts, newsletter, projects—all run automatically. You receive monthly reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Ready to Make Your Institute the First Choice for Students?</h2>
+                <p style="color: #ccd6e0; max-width: 600px; margin: 0 auto 20px;">Let’s discuss how IICP can become your invisible placement engine. Drop a message and I’ll personally respond.</p>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+                    <span style="color:white;"><i class="fas fa-envelope"></i> info@iicp.in</span>
+                    <span style="color:white;"><i class="fas fa-phone-alt"></i> +91 9284157202</span>
+                </div>
+                <form id="contactForm" class="cta-form">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <input type="tel" id="mobile" placeholder="Mobile Number">
+                    <textarea id="message" rows="3" placeholder="Tell us about your institute..."></textarea>
+                    <button type="submit" class="btn btn-primary" style="flex-basis: auto;"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+                </form>
             </div>
         </div>
     </section>
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 <span>IICP – Industry Integrated Career Platform</span>. All rights reserved. | Designed by Sachin Ambekar</p>
+            <p>© 2025 IICP – Industry Integrated Career Platform. All rights reserved. | Powered by Equimedia Solutions</p>
         </div>
     </footer>
 
-    <!-- Floating Action Buttons -->
+    <!-- Floating Widget -->
     <div class="floating-widget">
-        <a href="https://wa.me/919284157202?text=Hello%20Dr.%20Sachin%20Ambekar%2C%20I%20would%20like%20to%20know%20more%20about%20IICP%20services." target="_blank" class="floating-btn whatsapp-btn" title="Chat on WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-        <a href="tel:+919284157202" class="floating-btn call-btn" title="Call Now">
-            <i class="fas fa-phone-alt"></i>
-        </a>
+        <a href="https://wa.me/919284157202?text=Hello%20Dr.%20Ambekar%2C%20I%20want%20to%20know%20more%20about%20IICP%20for%20my%20institute." target="_blank" class="float-btn whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+919284157202" class="float-btn call-float"><i class="fas fa-phone-alt"></i></a>
+        <div id="backToTop" class="float-btn"><i class="fas fa-arrow-up"></i></div>
     </div>
 
-    <!-- Back to Top Button -->
-    <div id="backToTop"><i class="fas fa-arrow-up"></i></div>
-
     <script>
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('mobile-menu');
-        const navLinks = document.getElementById('nav-links');
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+        // Mobile menu
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
         });
 
-        // Smooth scrolling for nav links
-        document.querySelectorAll('.nav-links a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth' });
-                    navLinks.classList.remove('active'); // close mobile menu
+                    document.getElementById('navLinks').classList.remove('active');
                 }
             });
         });
 
-        // Back to Top button
+        // Back to top visibility
         const backToTop = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 500) {
-                backToTop.classList.add('show');
-            } else {
-                backToTop.classList.remove('show');
-            }
+            if (window.scrollY > 600) backToTop.classList.add('show');
+            else backToTop.classList.remove('show');
         });
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-        // Form submit: open WhatsApp with message
+        // Form to WhatsApp
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const message = document.getElementById('message').value.trim();
 
-            // Get values
-            const name = document.getElementById('formName').value.trim();
-            const email = document.getElementById('formEmail').value.trim();
-            const mobile = document.getElementById('formMobile').value.trim();
-            const message = document.getElementById('formMessage').value.trim();
+            let text = `Hello Dr. Ambekar,%0A%0AI'm interested in IICP for my institute.%0A%0A`;
+            text += `*Name:* ${encodeURIComponent(name)}%0A`;
+            text += `*Email:* ${encodeURIComponent(email)}%0A`;
+            if(mobile) text += `*Mobile:* ${encodeURIComponent(mobile)}%0A`;
+            if(message) text += `*Message:* ${encodeURIComponent(message)}%0A`;
 
-            // Build WhatsApp message
-            let waMessage = `Hello Dr. Sachin Ambekar,%0A%0A`;
-            waMessage += `Name: ${encodeURIComponent(name)}%0A`;
-            waMessage += `Email: ${encodeURIComponent(email)}%0A`;
-            if (mobile) waMessage += `Mobile: ${encodeURIComponent(mobile)}%0A`;
-            if (message) waMessage += `Message: ${encodeURIComponent(message)}%0A`;
-            waMessage += `%0AI'm interested in IICP services.`;
-
-            // Open WhatsApp
-            const waNumber = '919284157202';
-            const waURL = `https://wa.me/${waNumber}?text=${waMessage}`;
-            window.open(waURL, '_blank');
-
-            // Optional: reset form after short delay
-            setTimeout(() => {
-                this.reset();
-            }, 1000);
+            window.open(`https://wa.me/919284157202?text=${text}`, '_blank');
+            this.reset();
         });
     </script>
 </body>
